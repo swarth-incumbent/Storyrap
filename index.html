@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storyrap — A Personal Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- LIBRARY SCENE -->
+<div class="scene" aria-label="Storyrap personal library">
+  <p class="library-label"><span class="hero-title">Storyrap</span> <span class="hero-subtitle">– an ecstatic wrap of whispering words</span></p>
+
+  <!-- Search bar -->
+  <div class="search-wrap">
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search essays by title, topic or keyword…"
+        oninput="handleSearch(this.value)"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button class="search-clear" id="searchClear" onclick="clearSearch()" style="display:none">✕</button>
+    </div>
+    <div class="search-results" id="searchResults" style="display:none"></div>
+  </div>
+
+  <div class="shelf-container">
+    <div class="books-row" role="navigation" aria-label="Library sections">
+
+      <div class="bookend"></div>
+
+      <!-- HOME -->
+      <div class="book book-home" onclick="openSection('home')" role="button" aria-label="Open Home" tabindex="0">
+        <div class="book-shadow"></div>
+        <div class="book-body">
+          <div class="gold-accent" style="top:18%"></div>
+          <div class="gold-accent" style="top:82%"></div>
+          <div class="spine">
+            <span class="spine-title">Home</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOG -->
+      <div class="book book-blog" onclick="openSection('blog')" role="button" aria-label="Open Blog" tabindex="0">
+        <div class="book-shadow"></div>
+        <div class="book-body">
+          <div class="gold-accent" style="top:28%"></div>
+          <div class="spine">
+            <span class="spine-title">The Blog</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- THOUGHTS (tallest) -->
+      <div class="book book-thoughts" onclick="openSection('thoughts')" role="button" aria-label="Open Thoughts" tabindex="0">
+        <div class="book-shadow"></div>
+        <div class="book-body">
+          <div class="gold-accent" style="top:12%"></div>
+          <div class="gold-accent" style="top:50%"></div>
+          <div class="gold-accent" style="top:88%"></div>
+          <div class="spine">
+            <span class="spine-title">Thoughts</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <div class="book book-about" onclick="openSection('about')" role="button" aria-label="Open About" tabindex="0">
+        <div class="book-shadow"></div>
+        <div class="book-body">
+          <div class="gold-accent" style="top:30%"></div>
+          <div class="spine">
+            <span class="spine-title">About</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="book book-contact" onclick="openSection('contact')" role="button" aria-label="Open Contact" tabindex="0">
+        <div class="book-shadow"></div>
+        <div class="book-body">
+          <div class="gold-accent" style="top:20%"></div>
+          <div class="gold-accent" style="top:68%"></div>
+          <div class="spine">
+            <span class="spine-title">Contact</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bookend" style="transform:scaleX(-1)"></div>
+    </div>
+    <div class="plank"></div>
+  </div>
+
+  <p class="shelf-hint">Pull a book from the shelf to open it</p>
+</div>
+
+<!-- OPEN BOOK OVERLAY -->
+<div class="overlay" id="overlay" onclick="handleOvClick(event)">
+  <div class="open-book-wrap" id="bookWrap">
+    <button class="close-btn" onclick="closeBook()" aria-label="Close book">✕</button>
+    <div class="book-spread">
+      <div class="page-l" id="pageL">
+        <div class="pg-prog"><div class="pg-prog-fill" id="progFill"></div></div>
+        <!-- left page content injected here -->
+      </div>
+      <div class="page-r" id="pageR" onscroll="onScroll()">
+        <!-- right page content injected here -->
+      </div>
+    </div>
+    <!-- Page-turn navigation bar below the spread -->
+    <div class="flip-nav" id="flipNav" style="display:none">
+      <button class="flip-btn" id="btnPrev" onclick="flipPage(-1)">← Prev</button>
+      <span class="flip-info" id="flipInfo">1 / 1</span>
+      <button class="flip-btn" id="btnNext" onclick="flipPage(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
