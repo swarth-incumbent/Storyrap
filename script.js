@@ -37,6 +37,41 @@ const POSTS = [
        </div>`
     ]
   },
+  {
+    id: 2, cat: "Poem",
+    title: "Rain",
+    date: "August 23, 2026",
+    pages: [
+      `<div class="poem-line">The clouds settle the skies rattle</div>
+       <div class="poem-line">Once the drooping eyes</div>
+       <div class="poem-line">Now stares the mighty rise</div>
+       <div class="poem-line">Hovering without the columns and beams</div>
+       <div class="poem-line">Breaking the laws in dreadful schemes</div>
+       <div class="poem-line">I saw an ocean above curved around</div>
+       <div class="poem-line">Serene blue and amply sound</div>
+       <div class="poem-line">Unlike the seas that tumble ashore</div>
+       <div class="poem-line">it seemed like a stage of puppetry</div>
+       <div class="poem-line">where characters melted into dreamy shapes evermore</div>
+       <div class="sep">· · ·</div>
+       <div class="poem-line">Now the sky's riled up to rival the seas,</div>
+       <div class="poem-line">The darkening clouds and thunderous gaze</div>
+       <div class="poem-line">Rains upon those who had lain a sage</div>
+       <div class="poem-line">Charging up the ground for a new age</div>
+       <div class="poem-line">while silencing those who can't stand its rage</div>
+       <div class="sep">· · ·</div>
+       <div class="star-rating" id="starRating2">
+         <p class="star-label">Rate this poem</p>
+         <div class="stars">
+           <span class="star" data-value="1" onclick="rateStar(2,1)">★</span>
+           <span class="star" data-value="2" onclick="rateStar(2,2)">★</span>
+           <span class="star" data-value="3" onclick="rateStar(2,3)">★</span>
+           <span class="star" data-value="4" onclick="rateStar(2,4)">★</span>
+           <span class="star" data-value="5" onclick="rateStar(2,5)">★</span>
+         </div>
+         <p class="star-thanks" id="starThanks2" style="display:none">Thank you for your rating ✦</p>
+       </div>`
+    ]
+  },
 ];
 
 /* ====================================================
